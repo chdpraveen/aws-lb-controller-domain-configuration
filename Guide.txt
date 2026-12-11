@@ -273,5 +273,8 @@ spec:
 
 
 
+Explanation of deployment yaml file.
+------------------------------------
+--> Here deployment will be identified by using matchlabels,selector. labels for whom ? labels for deployment.
 
 
