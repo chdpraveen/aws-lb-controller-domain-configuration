@@ -55,14 +55,16 @@ eksctl utils associate-iam-oidc-provider \
 --cluster kastro-cluster \
 --approve
 
+# first download the policy from official website.
 🔹 STEP 5 — IAM Policy
 curl -O https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/main/docs/install/iam_policy.json
 
+# Using downloaded policy we can create a policy in our account. Why it is needed ? The Aws Load Balancer controller needs permission to create the loadbalancer,to manage the target group,to modify the listners. 
 aws iam create-policy \
   --policy-name AWSLoadBalancerControllerIAMPolicy-v3 \
   --policy-document file://iam_policy.json
 
-🔹 STEP 6 — IRSA
+🔹 STEP 6 — IRSA (IAM role for Service account),It creates a kubernetes service account and links to IAM policy using IRSA.(Controller Pod will run using this service account so automatically get Aws related permissions. )
 eksctl create iamserviceaccount \
   --cluster kastro-cluster \
   --namespace kube-system \
@@ -113,7 +115,18 @@ Delete everything (shortcut if needed)
 kubectl delete all --all
 
 🔹 STEP 12 — Create SSL Certificate (Pre-requisite - Domain)
-
+--> Go To AWS Certificate manager
+--> Click on Request.
+--> Click on "Request a public Certificate".
+--> Domain Name we will give "bp2.click".
+--> If you want sub-domain, click on "Add another name to this certificate" -- *.bp2.click
+--> Once you create a certificate, In route53 one C-Name certificate will be created.
+--> Click on Created certificate.
+--> Click on Create records in Route53 and click on Create records.
+Every certificate has one ARN. That ARL is very imp if want to do the secure way of connection.
+--> Go to Route53 and create a A -type record and here choose a ALB.
+If sub-domain based routing, each sub-domain we need to create a record in Route53.
+Here Create a A - record for that 
 
 🔹 STEP 13 — HTTPS Connection with Domain Configuration
 					
